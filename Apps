@@ -1,0 +1,1688 @@
+```html
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <!-- Responsive viewport configuration for mobile, tablet, and desktop -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8">
+  <title>ISMAIL &amp; ASA MONI</title>
+
+  <!-- Romantic PWA theme & mobile web app meta tags -->
+  <meta id="meta-theme-color" name="theme-color" content="#be123c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ISMAIL &amp; ASA MONI">
+  <meta name="description" content="A romantic keepsake PWA for Ismail & Asa Moni created by Md. Ismail Hossain on November 30, 2026.">
+
+  <!-- Dynamic manifest & Apple touch icon -->
+  <link id="dynamic-manifest-link" rel="manifest" href="javascript:void(0)">
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="https://placehold.co/180x180/be123c/fff1f2?text=%E2%99%A5">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    // Configure Tailwind with class-based dark mode and custom rose/blush/cream/gold romantic palette
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
+          },
+          colors: {
+            blush: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              300: '#fda4af',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+            },
+            cream: {
+              50: '#fffdf9',
+              100: '#fdf8ee',
+              200: '#faefd9',
+            },
+            gold: {
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#d97706',
+              600: '#b45309',
+            }
+          },
+          keyframes: {
+            floatHeart: {
+              '0%': { transform: 'translateY(105vh) scale(0.65) rotate(0deg)', opacity: '0' },
+              '15%': { opacity: '0.55' },
+              '85%': { opacity: '0.4' },
+              '100%': { transform: 'translateY(-15vh) scale(1.1) rotate(22deg)', opacity: '0' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 26px rgba(225, 29, 72, 0.22), 0 0 0 1px rgba(251, 191, 36, 0.4)' },
+              '50%': { boxShadow: '0 0 42px rgba(225, 29, 72, 0.36), 0 0 0 2px rgba(251, 191, 36, 0.65)' },
+            },
+            fadeSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          },
+          animation: {
+            'float-heart': 'floatHeart 12s linear infinite',
+            'pulse-glow': 'pulseGlow 3.6s ease-in-out infinite',
+            'fade-slide-up': 'fadeSlideUp 0.28s ease-out forwards',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .keepsake-lid-pattern {
+      background-image:
+        radial-gradient(circle at 15% 18%, rgba(251, 191, 36, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 82%, rgba(244, 63, 94, 0.2) 0%, transparent 50%),
+        linear-gradient(145deg, #fffdf9 0%, #fff1f2 52%, #faefd9 100%);
+    }
+
+    html.dark .keepsake-lid-pattern {
+      background-image:
+        radial-gradient(circle at 15% 18%, rgba(251, 191, 36, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 82%, rgba(225, 29, 72, 0.26) 0%, transparent 50%),
+        linear-gradient(145deg, #241018 0%, #371322 55%, #1b0b12 100%);
+    }
+
+    .gold-foil-border {
+      border: 1.5px solid rgba(217, 119, 6, 0.45);
+    }
+
+    .camera-rule-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+      background-size: 33.333% 33.333%;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(225, 29, 72, 0.28);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-cream-50 via-blush-50 to-cream-100 dark:from-[#180a10] dark:via-[#261019] dark:to-[#180a10] text-rose-950 dark:text-cream-50 transition-colors duration-200">
+
+  <!-- Gentle floating hearts background layer -->
+  <div id="floating-hearts-layer" class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"></div>
+
+  <!-- Screen flash overlay for camera capture / torch fallback -->
+  <div id="camera-screen-flash" class="pointer-events-none fixed inset-0 z-[105] bg-white opacity-0 transition-opacity duration-150" aria-hidden="true"></div>
+
+  <!-- Toast / Notification Banner (no native alert/confirm) -->
+  <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[110] w-[92%] max-w-md transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none">
+    <div class="flex items-center justify-between gap-3 rounded-2xl bg-rose-900/95 dark:bg-rose-950/95 text-cream-50 px-4 py-3 shadow-xl border border-gold-400/40 backdrop-blur-md">
+      <div class="flex items-center gap-2.5 text-sm font-medium">
+        <span id="toast-icon" class="text-gold-300 text-base">♥</span>
+        <span id="toast-message">Saved</span>
+      </div>
+      <button type="button" onclick="hideToast()" class="text-rose-200 hover:text-white p-1 rounded-lg text-xs" aria-label="Dismiss notification">✕</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. LOCK / COVER SCREEN                                                -->
+  <!-- ===================================================================== -->
+  <main id="cover-screen" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-6 sm:py-10">
+    <div class="w-full max-w-md mx-auto">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-gold-600 dark:text-gold-300 bg-cream-100/90 dark:bg-rose-950/80 border border-gold-300/60 px-3 py-1.5 rounded-full shadow-sm">
+          <span>✦</span>
+          <span data-i18n="privateKeepsake">Private Keepsake Box</span>
+        </span>
+        <button
+          type="button"
+          onclick="openInstallModal()"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-blush-700 dark:text-blush-200 bg-white/95 dark:bg-rose-950/90 hover:bg-blush-50 active:scale-95 border border-blush-200 dark:border-rose-800 px-3.5 py-1.5 rounded-full shadow-sm transition"
+        >
+          <span>📲</span>
+          <span data-i18n="installApp">Install App</span>
+        </button>
+      </div>
+
+      <section class="keepsake-lid-pattern gold-foil-border animate-pulse-glow rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden">
+        <div class="text-center mb-5">
+          <div class="relative inline-block mb-3">
+            <img
+              id="cover-profile-preview"
+              src=""
+              alt="ISMAIL & ASA MONI emblem"
+              onerror="this.onerror=null;this.src='https://placehold.co/160x160/be123c/fff1f2?text=I%26A';"
+              class="w-20 h-20 rounded-2xl object-cover shadow-lg border-2 border-gold-400 mx-auto"
+            >
+            <label
+              title="Choose profile & app picture"
+              class="absolute -bottom-1.5 -right-1.5 w-8 h-8 rounded-full bg-blush-600 hover:bg-blush-700 text-cream-50 flex items-center justify-center text-xs shadow cursor-pointer border border-gold-300 transition"
+            >
+              📷
+              <input type="file" accept="image/*" onchange="handleProfilePictureUpload(event)" class="hidden">
+            </label>
+          </div>
+
+          <p class="text-xs uppercase tracking-[0.2em] text-gold-600 dark:text-gold-300 font-semibold mb-1" data-i18n="foreverTagline">Forever &amp; Always</p>
+          <h1 class="text-2xl sm:text-3xl font-bold text-rose-950 dark:text-cream-50 tracking-tight leading-tight">
+            ISMAIL &amp; ASA MONI
+          </h1>
+          <p class="italic text-xs sm:text-sm text-rose-800/85 dark:text-rose-200/85 mt-1" data-i18n="unlockPrompt">
+            Enter your name &amp; birthday to unlock our keepsake box
+          </p>
+        </div>
+
+        <form id="unlock-form" onsubmit="handleUnlockBox(event)" class="space-y-3.5">
+          <div>
+            <label for="visitor-name" class="block text-xs font-semibold uppercase tracking-wider text-rose-900 dark:text-rose-200 mb-1" data-i18n="yourName">
+              Your Name
+            </label>
+            <input
+              id="visitor-name"
+              type="text"
+              required
+              placeholder="e.g., Ismail or Asa Moni"
+              class="w-full rounded-2xl bg-white/90 dark:bg-rose-950/75 border border-blush-200 dark:border-rose-800 focus:border-blush-500 focus:ring-4 focus:ring-blush-200/60 px-4 py-2.5 text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none transition"
+            >
+          </div>
+
+          <div>
+            <label for="visitor-dob" class="block text-xs font-semibold uppercase tracking-wider text-rose-900 dark:text-rose-200 mb-1" data-i18n="dateOfBirth">
+              Date of Birth
+            </label>
+            <input
+              id="visitor-dob"
+              type="date"
+              required
+              class="w-full rounded-2xl bg-white/90 dark:bg-rose-950/75 border border-blush-200 dark:border-rose-800 focus:border-blush-500 focus:ring-4 focus:ring-blush-200/60 px-4 py-2.5 text-sm text-rose-950 dark:text-cream-50 outline-none transition"
+            >
+          </div>
+
+          <div class="flex items-center justify-between pt-0.5">
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-blush-700 dark:text-blush-300 cursor-pointer hover:underline">
+              <span>🖼</span>
+              <span data-i18n="uploadProfileAppPic">Set Profile &amp; App Picture</span>
+              <input type="file" accept="image/*" onchange="handleProfilePictureUpload(event)" class="hidden">
+            </label>
+          </div>
+
+          <div id="cover-feedback" class="hidden rounded-xl bg-blush-100/90 border border-blush-300 text-blush-700 text-xs px-3.5 py-2"></div>
+
+          <button
+            type="submit"
+            class="w-full mt-1 rounded-2xl bg-gradient-to-r from-blush-600 via-blush-700 to-rose-800 hover:from-blush-500 hover:to-blush-700 active:scale-[0.99] text-cream-50 font-semibold py-3 px-5 shadow-lg shadow-blush-700/25 border border-gold-300/50 flex items-center justify-center gap-2 transition text-sm"
+          >
+            <span>🔓</span>
+            <span data-i18n="openKeepsakeBox">Open Keepsake Box</span>
+            <span>♥</span>
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 2. UNLOCKED SANCTUARY APP SHELL                                       -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden relative z-10 min-h-screen flex flex-col pb-24 sm:pb-12">
+    <!-- Sticky Header: Top-right Profile icon button + Install App -->
+    <header class="sticky top-0 z-30 bg-cream-50/95 dark:bg-[#1c0c13]/95 backdrop-blur-md border-b border-blush-200/80 dark:border-rose-800/80 shadow-sm">
+      <div class="max-w-5xl mx-auto px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img
+            id="header-profile-pic"
+            src=""
+            alt="Profile picture"
+            onerror="this.onerror=null;this.src='https://placehold.co/80x80/be123c/fff1f2?text=I%26A';"
+            class="w-10 h-10 shrink-0 rounded-xl object-cover shadow border border-gold-400/70"
+          >
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-rose-950 dark:text-cream-50 truncate">
+              ISMAIL &amp; ASA MONI
+            </h1>
+            <p id="welcome-badge" class="text-xs text-rose-700 dark:text-rose-300 truncate">
+              Welcome
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onclick="openInstallModal()"
+            class="inline-flex items-center gap-1 rounded-xl bg-blush-100 dark:bg-rose-900/70 hover:bg-blush-200 text-blush-700 dark:text-blush-200 text-xs font-semibold px-2.5 py-2 border border-blush-200 dark:border-rose-800 transition"
+            title="Install app"
+          >
+            <span>📲</span>
+            <span class="hidden md:inline" data-i18n="installApp">Install App</span>
+          </button>
+
+          <!-- Dedicated Profile Icon Button on Top-Right Side -->
+          <button
+            type="button"
+            onclick="switchTab('profile')"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-500 hover:to-blush-600 text-cream-50 text-xs font-semibold px-3 py-2 border border-gold-300/60 shadow-sm transition"
+            title="Open Profile & Settings"
+            aria-label="Profile"
+          >
+            <span class="text-sm leading-none">👤</span>
+            <span class="hidden sm:inline" data-i18n="tabProfile">Profile</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop 5-Tab Navigation Bar: Home, Album, Notes, Captions, Camera -->
+      <nav class="hidden sm:block max-w-5xl mx-auto px-4 pb-2.5" aria-label="Main sections">
+        <div class="grid grid-cols-5 gap-1.5 bg-blush-100/70 dark:bg-rose-900/50 p-1.5 rounded-2xl border border-blush-200/80 dark:border-rose-800/80">
+          <button type="button" data-tab="home" onclick="switchTab('home')" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs lg:text-sm font-semibold transition">
+            <span>🏡</span>
+            <span data-i18n="tabHome">Home</span>
+          </button>
+          <button type="button" data-tab="album" onclick="switchTab('album')" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs lg:text-sm font-semibold transition">
+            <span>📷</span>
+            <span data-i18n="tabAlbum">Album</span>
+          </button>
+          <button type="button" data-tab="notes_keepsakes" onclick="switchTab('notes_keepsakes')" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs lg:text-sm font-semibold transition">
+            <span>💌</span>
+            <span data-i18n="tabNotesKeepsakesShort">Notes</span>
+          </button>
+          <button type="button" data-tab="captions" onclick="switchTab('captions')" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs lg:text-sm font-semibold transition">
+            <span>💬</span>
+            <span data-i18n="tabCaptions">Captions</span>
+          </button>
+          <button type="button" data-tab="camera" onclick="switchTab('camera')" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs lg:text-sm font-semibold transition">
+            <span>📸</span>
+            <span data-i18n="tabCamera">Camera</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-3.5 sm:px-4 pt-4">
+
+      <!-- =================================================================== -->
+      <!-- 3. HOME TAB                                                         -->
+      <!-- =================================================================== -->
+      <section id="tab-home" class="tab-panel animate-fade-slide-up space-y-5">
+        <!-- First Box on Home Page: Displays 'Bismillahir Rahmanir Rahim' -->
+        <div class="keepsake-lid-pattern gold-foil-border rounded-3xl p-5 sm:p-7 shadow-xl relative overflow-hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <img
+                id="home-main-emblem"
+                src=""
+                alt="ISMAIL & ASA MONI main emblem"
+                onerror="this.onerror=null;this.src='https://placehold.co/120x120/be123c/fff1f2?text=I%26A';"
+                class="w-16 h-16 rounded-2xl object-cover border-2 border-gold-400 shadow-lg shrink-0"
+              >
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs sm:text-sm tracking-wide text-gold-600 dark:text-gold-300 font-serif font-bold italic" data-i18n="bismillahText">
+                    Bismillahir Rahmanir Rahim
+                  </span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blush-600/15 dark:bg-blush-500/20 text-blush-700 dark:text-blush-200 border border-blush-300/60">
+                    ♥ Ismail &amp; Asa Moni
+                  </span>
+                </div>
+                <h2 id="home-greeting-title" class="text-xl sm:text-3xl font-bold text-rose-950 dark:text-cream-50 mt-0.5">
+                  ISMAIL &amp; ASA MONI
+                </h2>
+                <p id="home-bio-subtitle" class="italic text-xs sm:text-sm text-rose-800 dark:text-rose-200 mt-0.5" data-i18n="homeAsaMoniDedication">
+                  A golden sanctuary of love, laughter, and timeless memories for Ismail &amp; Asa Moni.
+                </p>
+                <p class="text-xs text-rose-700/90 dark:text-rose-300/90 mt-1" data-i18n="homeHeroSubtitle">
+                  Everything for our memories, notes, dreams, and milestones in one place.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="switchTab('album')"
+                class="rounded-xl bg-blush-600 hover:bg-blush-700 text-cream-50 text-xs font-semibold px-3.5 py-2 shadow transition"
+              >
+                📷 <span data-i18n="tabAlbum">Album</span>
+              </button>
+              <button
+                type="button"
+                onclick="switchTab('captions')"
+                class="rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-white text-xs font-semibold px-3.5 py-2 shadow transition"
+              >
+                💬 <span data-i18n="tabCaptions">Captions</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 pt-4 border-t border-blush-200/70 dark:border-rose-800/70 text-center">
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/65 p-2.5 border border-blush-200/70 dark:border-rose-800/70">
+              <div id="stat-days-together" class="text-lg font-bold text-blush-700 dark:text-blush-300">0</div>
+              <div class="text-xs text-rose-700 dark:text-rose-300" data-i18n="statDays">Days Together</div>
+            </div>
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/65 p-2.5 border border-blush-200/70 dark:border-rose-800/70">
+              <div id="stat-photos-count" class="text-lg font-bold text-rose-950 dark:text-cream-50">0</div>
+              <div class="text-xs text-rose-700 dark:text-rose-300" data-i18n="statPhotos">Photos</div>
+            </div>
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/65 p-2.5 border border-blush-200/70 dark:border-rose-800/70">
+              <div id="stat-videos-count" class="text-lg font-bold text-gold-600 dark:text-gold-300">0</div>
+              <div class="text-xs text-rose-700 dark:text-rose-300" data-i18n="statVideos">Videos</div>
+            </div>
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/65 p-2.5 border border-blush-200/70 dark:border-rose-800/70">
+              <div id="stat-notes-count" class="text-lg font-bold text-blush-700 dark:text-blush-300">0</div>
+              <div class="text-xs text-rose-700 dark:text-rose-300" data-i18n="statNotes">Love Notes</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-5 shadow-md space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base sm:text-lg font-bold text-rose-950 dark:text-cream-50 flex items-center gap-2">
+                <span>☀️</span>
+                <span data-i18n="catDailyMoments">Daily Moments &amp; Check-in</span>
+              </h3>
+              <button type="button" onclick="switchTab('notes_keepsakes')" class="text-xs font-semibold text-blush-700 dark:text-blush-300 hover:underline" data-i18n="openLink">Open</button>
+            </div>
+            <p class="text-xs sm:text-sm text-rose-700 dark:text-rose-300" data-i18n="catDailyDesc">
+              How is today feeling for Ismail &amp; Asa Moni? Pick a mood and drop a quick thought into your notes.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="quickMoodCheckin('Grateful & Warm')" class="text-xs px-2.5 py-1 rounded-full bg-blush-50 dark:bg-rose-900/70 text-blush-700 dark:text-blush-200 border border-blush-200 dark:border-rose-700 hover:bg-blush-100 transition">♥ Grateful</button>
+              <button type="button" onclick="quickMoodCheckin('Smiling Together')" class="text-xs px-2.5 py-1 rounded-full bg-cream-100 dark:bg-rose-900/70 text-gold-600 dark:text-gold-300 border border-gold-300/60 hover:bg-cream-200 transition">😊 Smiling</button>
+              <button type="button" onclick="quickMoodCheckin('Peaceful Day')" class="text-xs px-2.5 py-1 rounded-full bg-blush-50 dark:bg-rose-900/70 text-rose-800 dark:text-rose-200 border border-blush-200 dark:border-rose-700 hover:bg-blush-100 transition">🌿 Peaceful</button>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-5 shadow-md space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base sm:text-lg font-bold text-rose-950 dark:text-cream-50 flex items-center gap-2">
+                <span>🗓</span>
+                <span data-i18n="catMilestones">Anniversary &amp; Milestones</span>
+              </h3>
+              <button type="button" onclick="switchTab('notes_keepsakes')" class="text-xs font-semibold text-blush-700 dark:text-blush-300 hover:underline" data-i18n="manageLink">Manage</button>
+            </div>
+            <p id="home-milestone-summary" class="text-xs sm:text-sm text-rose-800 dark:text-rose-200 leading-relaxed">
+              Celebrating our story created on November 30, 2026 by Md. Ismail Hossain.
+            </p>
+            <div class="text-xs text-gold-600 dark:text-gold-300 font-medium">
+              ✦ <span data-i18n="milestoneHighlight">Every day together is a milestone worth keeping.</span>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-5 shadow-md space-y-3">
+            <h3 class="text-base sm:text-lg font-bold text-rose-950 dark:text-cream-50 flex items-center gap-2">
+              <span>🌟</span>
+              <span data-i18n="catDreamsGoals">Shared Dreams &amp; Goals</span>
+            </h3>
+            <form id="home-goal-form" onsubmit="handleAddGoal(event)" class="flex gap-2">
+              <input
+                id="home-goal-input"
+                type="text"
+                required
+                placeholder="Add a dream or goal together..."
+                class="flex-1 rounded-xl bg-cream-50 dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 px-3 py-1.5 text-xs sm:text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+              >
+              <button type="submit" class="rounded-xl bg-blush-600 hover:bg-blush-700 text-cream-50 text-xs font-semibold px-3 py-1.5 transition shrink-0">
+                +
+              </button>
+            </form>
+            <ul id="home-goals-list" class="space-y-1.5 max-h-40 overflow-y-auto"></ul>
+          </div>
+
+          <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-5 shadow-md space-y-3">
+            <h3 class="text-base sm:text-lg font-bold text-rose-950 dark:text-cream-50 flex items-center gap-2">
+              <span>📌</span>
+              <span data-i18n="catRemindersHub">Reminders &amp; Quick Hub</span>
+            </h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-rose-800 dark:text-rose-200">
+              <li class="flex items-center gap-2 rounded-xl bg-cream-50 dark:bg-rose-900/40 px-3 py-2 border border-gold-300/40">
+                <span>💬</span>
+                <span data-i18n="reminderOne">Browse Bengali romantic captions with side English translation or add your own in Captions.</span>
+              </li>
+              <li class="flex items-center gap-2 rounded-xl bg-cream-50 dark:bg-rose-900/40 px-3 py-2 border border-gold-300/40">
+                <span>⚙</span>
+                <span data-i18n="reminderTwo">Manage theme, language, lock, or permanent login in Profile Settings.</span>
+              </li>
+            </ul>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="switchTab('captions')" class="rounded-xl bg-blush-50 dark:bg-rose-900/70 hover:bg-blush-100 text-blush-700 dark:text-blush-200 border border-blush-200 dark:border-rose-700 text-xs font-semibold py-2 px-3 transition">
+                💬 <span data-i18n="tabCaptions">Captions</span>
+              </button>
+              <button type="button" onclick="switchTab('profile')" class="rounded-xl bg-cream-100 dark:bg-rose-900/70 hover:bg-cream-200 text-rose-900 dark:text-cream-50 border border-gold-300/60 text-xs font-semibold py-2 px-3 transition">
+                ⚙ <span data-i18n="goToProfile">Profile &amp; Settings</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 4. ALBUM TAB (20,000 PHOTO CAP + VIDEOS + 4-SLOT GALLERY + CAPTIONS) -->
+      <!-- =================================================================== -->
+      <section id="tab-album" class="tab-panel hidden animate-fade-slide-up space-y-5">
+
+        <!-- Album Entry Box with Direct Caption & Photo/Video Support -->
+        <div class="keepsake-lid-pattern gold-foil-border rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider font-bold text-gold-600 dark:text-gold-300" data-i18n="albumEntryBadge">
+                Photo &amp; Video Keepsake Entry
+              </span>
+              <h2 class="text-lg sm:text-2xl font-bold text-rose-950 dark:text-cream-50" data-i18n="albumEntryTitle">
+                Add Photos or Videos to Our Album
+              </h2>
+            </div>
+
+            <!-- 20,000 Photo Capacity Meter -->
+            <div class="flex items-center gap-2 rounded-2xl bg-white/90 dark:bg-rose-950/80 border border-gold-400/50 px-3 py-1.5 shrink-0">
+              <span id="capacity-20k-text" class="text-xs font-bold text-blush-700 dark:text-blush-300">0 / 20,000 Photos</span>
+              <div class="w-20 sm:w-24 h-2 rounded-full bg-blush-100 dark:bg-rose-900 overflow-hidden">
+                <div id="capacity-20k-bar" class="h-full bg-gradient-to-r from-blush-500 to-gold-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Media Type Switcher: Photo vs Video -->
+          <div class="grid grid-cols-2 gap-2 bg-white/75 dark:bg-rose-950/65 p-1 rounded-2xl border border-blush-200 dark:border-rose-800">
+            <button
+              type="button"
+              id="entry-mode-photo"
+              onclick="setAlbumMediaType('photo')"
+              class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition"
+            >
+              <span>📷</span>
+              <span data-i18n="photoTypeBtn">Photo (Up to 20,000)</span>
+            </button>
+            <button
+              type="button"
+              id="entry-mode-video"
+              onclick="setAlbumMediaType('video')"
+              class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition"
+            >
+              <span>🎬</span>
+              <span data-i18n="videoTypeBtn">Video</span>
+            </button>
+          </div>
+
+          <!-- Photo Form -->
+          <form id="album-photo-form" onsubmit="handleAlbumPhotoSubmit(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-white/85 dark:bg-rose-950/60 rounded-2xl p-3.5 border border-gold-300/45 items-end">
+            <div class="sm:col-span-5">
+              <label for="album-gallery-files" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1" data-i18n="chooseFromGalleryLabel">
+                Choose from Phone Gallery (1 or more)
+              </label>
+              <input
+                id="album-gallery-files"
+                type="file"
+                accept="image/*"
+                multiple
+                onchange="handleSelectedGalleryFilesPreview(event)"
+                class="w-full text-xs text-rose-800 dark:text-rose-200 file:mr-2.5 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blush-600 file:text-cream-50 hover:file:bg-blush-700 bg-cream-50 dark:bg-rose-950/80 rounded-xl border border-blush-200 dark:border-rose-700 p-1 cursor-pointer"
+              >
+            </div>
+
+            <div class="sm:col-span-5">
+              <div class="flex items-center justify-between mb-1">
+                <label for="album-photo-caption" class="block text-xs font-semibold text-rose-900 dark:text-rose-200" data-i18n="directCaptionLabel">
+                  Direct Caption
+                </label>
+                <button type="button" onclick="switchTab('captions')" class="text-[11px] font-semibold text-blush-700 dark:text-blush-300 hover:underline">
+                  Pick from Captions →
+                </button>
+              </div>
+              <input
+                id="album-photo-caption"
+                type="text"
+                placeholder="Write caption directly here..."
+                class="w-full rounded-xl bg-cream-50 dark:bg-rose-950/80 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3.5 py-2 text-xs sm:text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+              >
+            </div>
+
+            <div class="sm:col-span-2 flex gap-1.5">
+              <button
+                type="submit"
+                class="flex-1 rounded-xl bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-500 hover:to-blush-600 text-cream-50 font-semibold text-xs sm:text-sm py-2.5 px-3 shadow transition flex items-center justify-center gap-1"
+              >
+                <span>+</span>
+                <span data-i18n="savePhotoBtn">Save</span>
+              </button>
+              <button
+                type="button"
+                onclick="openFullScreenCamera()"
+                title="Open Full-Screen Camera"
+                class="sm:hidden rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-semibold text-xs py-2.5 px-3 shadow transition"
+              >
+                📸
+              </button>
+            </div>
+          </form>
+
+          <!-- Video Form -->
+          <form id="album-video-form" onsubmit="handleAlbumVideoSubmit(event)" class="hidden grid-cols-1 sm:grid-cols-12 gap-3 bg-white/85 dark:bg-rose-950/60 rounded-2xl p-3.5 border border-gold-300/45 items-end">
+            <div class="sm:col-span-3">
+              <label for="album-video-file" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1">
+                Video File
+              </label>
+              <input
+                id="album-video-file"
+                type="file"
+                accept="video/*"
+                onchange="handleSelectedVideoFilePreview(event)"
+                class="w-full text-xs text-rose-800 dark:text-rose-200 file:mr-2 file:py-2 file:px-2.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-white hover:file:bg-gold-600 bg-cream-50 dark:bg-rose-950/80 rounded-xl border border-blush-200 dark:border-rose-700 p-1 cursor-pointer"
+              >
+            </div>
+
+            <div class="sm:col-span-3">
+              <label for="album-video-url" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1">
+                Or Video URL (MP4/WebM)
+              </label>
+              <input
+                id="album-video-url"
+                type="url"
+                placeholder="https://example.com/video.mp4"
+                class="w-full rounded-xl bg-cream-50 dark:bg-rose-950/80 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3 py-2 text-xs sm:text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+              >
+            </div>
+
+            <div class="sm:col-span-4">
+              <label for="album-video-caption" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1" data-i18n="directCaptionLabel">
+                Direct Caption
+              </label>
+              <input
+                id="album-video-caption"
+                type="text"
+                placeholder="Write video caption directly..."
+                class="w-full rounded-xl bg-cream-50 dark:bg-rose-950/80 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3.5 py-2 text-xs sm:text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+              >
+            </div>
+
+            <div class="sm:col-span-2">
+              <button
+                type="submit"
+                class="w-full rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-white font-semibold text-xs sm:text-sm py-2.5 px-3 shadow transition flex items-center justify-center gap-1"
+              >
+                <span>+</span>
+                <span data-i18n="savePhotoBtn">Save</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Selected gallery file queue preview before saving -->
+          <div id="gallery-selection-preview" class="hidden rounded-2xl bg-white/80 dark:bg-rose-950/50 border border-blush-200/80 dark:border-rose-800/70 p-3">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span id="gallery-selection-count" class="text-xs font-semibold text-blush-700 dark:text-blush-300">0 items selected</span>
+              <button type="button" onclick="clearGallerySelectionPreview()" class="text-xs text-rose-600 dark:text-rose-300 hover:underline">Clear</button>
+            </div>
+            <div id="gallery-selection-thumbs" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- 4-Slot Gallery Box (4 slots visible; extra items stored inside with '+N inside') -->
+        <div
+          id="fixed-four-gallery-box"
+          class="rounded-3xl bg-white/95 dark:bg-rose-950/75 border-2 border-gold-400/60 p-4 sm:p-6 shadow-xl space-y-4 select-none"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm">📌</span>
+                <h3 class="text-lg sm:text-xl font-bold text-rose-950 dark:text-cream-50" data-i18n="fourBoxTitle">
+                  4-Slot Gallery Box
+                </h3>
+              </div>
+              <p class="text-xs sm:text-sm text-rose-700 dark:text-rose-300 mt-0.5" data-i18n="fourBoxSubtitle">
+                4 slots shown; extra photos &amp; videos are stored inside (+N inside). Tap to open full gallery.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="inline-flex rounded-xl bg-blush-50 dark:bg-rose-900/80 p-0.5 border border-blush-200 dark:border-rose-700 text-xs font-semibold">
+                <button type="button" id="filter-media-all" onclick="setGalleryFilter('all')" class="px-2.5 py-1 rounded-lg transition">All</button>
+                <button type="button" id="filter-media-photo" onclick="setGalleryFilter('photo')" class="px-2.5 py-1 rounded-lg transition">Photos</button>
+                <button type="button" id="filter-media-video" onclick="setGalleryFilter('video')" class="px-2.5 py-1 rounded-lg transition">Videos</button>
+              </div>
+              <span id="four-box-total-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-blush-100 dark:bg-rose-900/80 text-blush-700 dark:text-blush-200 border border-blush-200 dark:border-rose-700">
+                0 Stored
+              </span>
+              <button
+                type="button"
+                onclick="openFullGalleryModal(0)"
+                class="rounded-xl bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-500 hover:to-blush-600 text-cream-50 text-xs font-semibold px-3.5 py-2 shadow transition"
+              >
+                <span data-i18n="openFullGalleryBtn">Full Gallery</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4-Slot Grid: 2x2 on mobile, 4-across on desktop -->
+          <div id="four-gallery-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"></div>
+
+          <!-- Direct Caption Quick-Edit Strip for the 4 visible slots -->
+          <div id="four-slot-direct-captions" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-blush-100 dark:border-rose-800/70"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 5. NOTES & KEEPSAKES TAB                                            -->
+      <!-- =================================================================== -->
+      <section id="tab-notes_keepsakes" class="tab-panel hidden animate-fade-slide-up space-y-5">
+        <div class="keepsake-lid-pattern gold-foil-border rounded-3xl p-4 sm:p-6 shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-gold-600 dark:text-gold-300 font-semibold" data-i18n="togetherSince">Together Since</p>
+              <h2 class="text-xl font-bold text-rose-950 dark:text-cream-50" data-i18n="specialDayCounter">Special Day Counter</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="anniversary-date-input" class="text-xs font-medium text-rose-800 dark:text-rose-200" data-i18n="startDate">Start Date:</label>
+              <input
+                id="anniversary-date-input"
+                type="date"
+                onchange="updateAnniversaryDate(this.value)"
+                class="rounded-xl bg-white/95 dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 px-3 py-1.5 text-xs sm:text-sm text-rose-950 dark:text-cream-50 outline-none"
+              >
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-2xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/80 dark:border-rose-800/80 p-3 shadow-sm">
+              <div id="counter-days" class="text-xl sm:text-2xl font-bold text-blush-700 dark:text-blush-300">0</div>
+              <div class="text-xs text-rose-800 dark:text-rose-200 mt-0.5" data-i18n="daysLabel">Days</div>
+            </div>
+            <div class="rounded-2xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/80 dark:border-rose-800/80 p-3 shadow-sm">
+              <div id="counter-months" class="text-xl sm:text-2xl font-bold text-gold-600 dark:text-gold-300">0</div>
+              <div class="text-xs text-rose-800 dark:text-rose-200 mt-0.5" data-i18n="monthsLabel">Months</div>
+            </div>
+            <div class="rounded-2xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/80 dark:border-rose-800/80 p-3 shadow-sm">
+              <div id="counter-years" class="text-xl sm:text-2xl font-bold text-rose-900 dark:text-cream-50">0</div>
+              <div class="text-xs text-rose-800 dark:text-rose-200 mt-0.5" data-i18n="yearsLabel">Years</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-6 shadow-md space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-bold text-rose-950 dark:text-cream-50" data-i18n="notepadTitle">Love Notepad</h2>
+              <p class="text-xs sm:text-sm text-rose-700 dark:text-rose-300" data-i18n="notepadSubtitle">Write categorized love letters, promises &amp; memories for Ismail &amp; Asa Moni.</p>
+            </div>
+            <span id="notes-count-pill" class="text-xs font-semibold bg-blush-50 dark:bg-rose-900/70 text-blush-700 dark:text-blush-200 border border-blush-200 dark:border-rose-700 px-3 py-1 rounded-full">
+              0 Notes
+            </span>
+          </div>
+
+          <form id="note-form" onsubmit="handleAddNote(event)" class="space-y-3 bg-cream-50/90 dark:bg-rose-900/35 rounded-2xl p-4 border border-gold-300/50">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-8">
+                <label for="note-title-input" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1" data-i18n="noteTitleLabel">
+                  Note Title
+                </label>
+                <input
+                  id="note-title-input"
+                  type="text"
+                  required
+                  placeholder="e.g., A little reminder for today"
+                  class="w-full rounded-xl bg-white dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3.5 py-2 text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+                >
+              </div>
+              <div class="sm:col-span-4">
+                <label for="note-category-select" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1" data-i18n="noteCategoryLabel">
+                  Category
+                </label>
+                <select
+                  id="note-category-select"
+                  class="w-full rounded-xl bg-white dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3 py-2 text-sm text-rose-950 dark:text-cream-50 outline-none"
+                >
+                  <option value="Love Letter">♥ Love Letter</option>
+                  <option value="Promise">✦ Promise</option>
+                  <option value="Memory">📷 Memory</option>
+                  <option value="Daily">☀️ Daily</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="note-body-input" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1" data-i18n="noteBodyLabel">
+                Message
+              </label>
+              <textarea
+                id="note-body-input"
+                rows="3"
+                required
+                oninput="updateNoteWordCount()"
+                placeholder="Write your note here..."
+                class="w-full rounded-xl bg-white dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3.5 py-2 text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none resize-y"
+              ></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="note-live-wordcount" class="text-xs text-rose-600 dark:text-rose-300">0 words • 0 chars</span>
+              <button
+                type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-500 hover:to-blush-600 text-cream-50 font-semibold text-sm px-5 py-2.5 shadow transition"
+              >
+                <span>💌</span>
+                <span data-i18n="saveNote">Save Note</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="note-search-input"
+              type="search"
+              oninput="renderNotes()"
+              placeholder="Search notes by title or message..."
+              class="flex-1 rounded-xl bg-cream-50 dark:bg-rose-950/60 border border-blush-200 dark:border-rose-800 px-3.5 py-2 text-xs sm:text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+            >
+            <select
+              id="note-filter-category"
+              onchange="renderNotes()"
+              class="rounded-xl bg-cream-50 dark:bg-rose-950/60 border border-blush-200 dark:border-rose-800 px-3 py-2 text-xs sm:text-sm text-rose-950 dark:text-cream-50 outline-none"
+            >
+              <option value="ALL">All Categories</option>
+              <option value="Love Letter">♥ Love Letter</option>
+              <option value="Promise">✦ Promise</option>
+              <option value="Memory">📷 Memory</option>
+              <option value="Daily">☀️ Daily</option>
+            </select>
+          </div>
+
+          <div id="notes-list" class="space-y-3"></div>
+        </div>
+
+        <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-6 shadow-md">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-lg font-bold text-rose-950 dark:text-cream-50 flex items-center gap-2">
+              <span>🌹</span>
+              <span data-i18n="loveLetterHeading">For Ismail &amp; Asa Moni</span>
+            </h3>
+            <button
+              type="button"
+              onclick="cycleLoveWish()"
+              class="text-xs font-semibold text-blush-700 dark:text-blush-200 bg-blush-50 dark:bg-rose-900/70 hover:bg-blush-100 border border-blush-200 dark:border-rose-700 px-3 py-1.5 rounded-xl transition"
+            >
+              ✦ <span data-i18n="nextWish">Next Wish</span>
+            </button>
+          </div>
+          <blockquote id="love-wish-text" class="italic text-sm sm:text-base text-rose-900 dark:text-rose-100 bg-cream-50 dark:bg-rose-900/40 border-l-4 border-blush-500 rounded-r-2xl p-4 leading-relaxed"></blockquote>
+        </div>
+
+        <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-6 shadow-md space-y-3.5">
+          <div>
+            <h3 class="text-lg font-bold text-rose-950 dark:text-cream-50" data-i18n="pinnedMemories">Pinned Memories</h3>
+            <p class="text-xs sm:text-sm text-rose-700 dark:text-rose-300" data-i18n="pinnedSubtitle">Save favorite moments or quotes.</p>
+          </div>
+
+          <form id="memory-form" onsubmit="handleAddMemory(event)" class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="memory-input"
+              type="text"
+              required
+              placeholder="Write a favorite memory..."
+              class="flex-1 rounded-xl bg-cream-50 dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3.5 py-2 text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+            >
+            <button
+              type="submit"
+              class="rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-white font-semibold text-sm px-4 py-2 shadow transition shrink-0"
+              data-i18n="pinMemory"
+            >
+              + Pin
+            </button>
+          </form>
+
+          <ul id="memories-list" class="space-y-2.5"></ul>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 6. CAPTIONS TAB (BENGALI INNER CAPTIONS + SIDE ENGLISH TRANSLATION) -->
+      <!-- =================================================================== -->
+      <section id="tab-captions" class="tab-panel hidden animate-fade-slide-up space-y-5">
+        <!-- Captions Header & Add New Caption Box -->
+        <div class="keepsake-lid-pattern gold-foil-border rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider font-bold text-gold-600 dark:text-gold-300" data-i18n="captionsBadge">
+                ISMAIL &amp; ASA MONI CAPTION VAULT
+              </span>
+              <h2 class="text-lg sm:text-2xl font-bold text-rose-950 dark:text-cream-50 flex items-center gap-2">
+                <span>💬</span>
+                <span data-i18n="captionsHeading">বাংলা ভালোবাসার ক্যাপশন (Bengali Captions)</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-rose-700 dark:text-rose-300 mt-0.5" data-i18n="captionsSubtitle">
+                Inner captions are written in Bengali with a side option to translate/view in English, plus add your own custom captions.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <button
+                type="button"
+                id="bulk-translate-toggle-btn"
+                onclick="toggleAllCaptionsEnglishTranslation()"
+                class="rounded-xl bg-white/95 dark:bg-rose-950/85 hover:bg-blush-50 text-blush-700 dark:text-blush-200 border border-blush-300 dark:border-rose-700 text-xs font-semibold px-3 py-2 shadow-sm transition"
+              >
+                🌐 All English: Off
+              </button>
+              <span id="captions-total-badge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-white/90 dark:bg-rose-950/80 text-blush-700 dark:text-blush-300 border border-gold-400/50">
+                500 Captions
+              </span>
+              <button
+                type="button"
+                onclick="pickRandomCaptionSurprise()"
+                class="rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-white text-xs font-semibold px-3.5 py-2 shadow transition"
+              >
+                ✦ <span data-i18n="randomCaptionBtn">Random Pick</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Form to Add New Captions (Bengali + Optional English Translation) -->
+          <form id="add-caption-form" onsubmit="handleAddCustomCaption(event)" class="rounded-2xl bg-white/88 dark:bg-rose-950/65 border border-gold-300/50 p-3.5 sm:p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-bold text-rose-950 dark:text-cream-50 flex items-center gap-1.5">
+                <span>✍</span>
+                <span data-i18n="addNewCaptionTitle">নতুন ক্যাপশন যুক্ত করুন (Add a New Caption)</span>
+              </h3>
+              <span class="text-[11px] text-rose-600 dark:text-rose-300" data-i18n="savedPermanentlyHint">Saved permanently</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <div class="sm:col-span-5">
+                <input
+                  id="new-caption-text"
+                  type="text"
+                  required
+                  placeholder="বাংলায় নতুন ক্যাপশন লিখুন (e.g., তুমি আমার জীবনের সবচেয়ে সুন্দর গল্প)..."
+                  class="w-full rounded-xl bg-cream-50 dark:bg-rose-950/80 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3.5 py-2 text-xs sm:text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+                >
+              </div>
+              <div class="sm:col-span-3">
+                <input
+                  id="new-caption-en"
+                  type="text"
+                  placeholder="English translation (optional)..."
+                  class="w-full rounded-xl bg-cream-50 dark:bg-rose-950/80 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3 py-2 text-xs sm:text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+                >
+              </div>
+              <div class="sm:col-span-2">
+                <select
+                  id="new-caption-category"
+                  class="w-full rounded-xl bg-cream-50 dark:bg-rose-950/80 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-2.5 py-2 text-xs sm:text-sm text-rose-950 dark:text-cream-50 outline-none"
+                >
+                  <option value="Eternal Love">♥ Eternal Love</option>
+                  <option value="Sweet Mornings">☀️ Sweet Mornings</option>
+                  <option value="Promises & Dreams">✦ Promises &amp; Dreams</option>
+                  <option value="Smile & Laughter">😊 Smile &amp; Laughter</option>
+                  <option value="Golden Moments">✨ Golden Moments</option>
+                  <option value="Longing & Devotion">🌹 Longing &amp; Devotion</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <button
+                  type="submit"
+                  class="w-full rounded-xl bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-500 hover:to-blush-600 text-cream-50 font-semibold text-xs sm:text-sm py-2 px-3 shadow transition"
+                  data-i18n="addCaptionBtn"
+                >
+                  + Add
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Search, Category Filter & Favorites Filter -->
+        <div class="rounded-3xl bg-white/95 dark:bg-rose-950/75 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-6 shadow-md space-y-4">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="caption-search-input"
+              type="search"
+              oninput="resetCaptionPageAndRender()"
+              placeholder="বাংলা বা ইংরেজিতে ক্যাপশন খুঁজুন (Search Bengali or English captions)..."
+              class="flex-1 rounded-xl bg-cream-50 dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 px-3.5 py-2 text-xs sm:text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+            >
+            <select
+              id="caption-category-filter"
+              onchange="resetCaptionPageAndRender()"
+              class="rounded-xl bg-cream-50 dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 px-3 py-2 text-xs sm:text-sm text-rose-950 dark:text-cream-50 outline-none"
+            >
+              <option value="ALL">All Categories (500+)</option>
+              <option value="Custom">✍ My Added Captions</option>
+              <option value="Eternal Love">♥ Eternal Love</option>
+              <option value="Sweet Mornings">☀️ Sweet Mornings</option>
+              <option value="Promises & Dreams">✦ Promises &amp; Dreams</option>
+              <option value="Smile & Laughter">😊 Smile &amp; Laughter</option>
+              <option value="Golden Moments">✨ Golden Moments</option>
+              <option value="Longing & Devotion">🌹 Longing &amp; Devotion</option>
+            </select>
+            <button
+              type="button"
+              id="caption-fav-filter-btn"
+              onclick="toggleCaptionFavoritesFilter()"
+              class="rounded-xl bg-blush-50 dark:bg-rose-900/70 text-blush-700 dark:text-blush-200 border border-blush-200 dark:border-rose-700 text-xs sm:text-sm font-semibold px-3.5 py-2 transition shrink-0"
+            >
+              ♥ Favorites
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-rose-700 dark:text-rose-300">
+            <span id="caption-results-count">Showing captions</span>
+            <span id="caption-page-indicator">Page 1</span>
+          </div>
+
+          <!-- Inner Captions Grid (Bengali Captions + Side English Translation Option) -->
+          <div id="captions-list-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+          <!-- Pagination Controls for Smooth Performance Across 500+ Captions -->
+          <div id="captions-pagination-bar" class="flex items-center justify-between gap-3 pt-3 border-t border-blush-100 dark:border-rose-800/70">
+            <button
+              type="button"
+              id="caption-prev-page-btn"
+              onclick="changeCaptionPage(-1)"
+              class="rounded-xl bg-cream-100 dark:bg-rose-900 hover:bg-cream-200 disabled:opacity-40 text-rose-950 dark:text-cream-50 border border-gold-300/60 text-xs font-semibold px-4 py-2 transition"
+            >
+              ← Previous
+            </button>
+            <span id="caption-page-summary" class="text-xs font-semibold text-rose-800 dark:text-rose-200">Page 1 of 1</span>
+            <button
+              type="button"
+              id="caption-next-page-btn"
+              onclick="changeCaptionPage(1)"
+              class="rounded-xl bg-blush-600 hover:bg-blush-700 disabled:opacity-40 text-cream-50 text-xs font-semibold px-4 py-2 transition"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 7. PROFILE & COMPLETE SETTINGS HUB TAB                              -->
+      <!-- =================================================================== -->
+      <section id="tab-profile" class="tab-panel hidden animate-fade-slide-up space-y-5">
+        <!-- Identity & Profile Picture Card -->
+        <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-6 shadow-md space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-4 border-b border-blush-100 dark:border-rose-800/70">
+            <div class="flex items-center gap-3.5 rounded-2xl bg-cream-50 dark:bg-rose-900/40 p-3.5 border border-gold-300/50">
+              <img
+                id="original-main-picture"
+                src=""
+                alt="ISMAIL & ASA MONI original main picture"
+                onerror="this.onerror=null;this.src='https://placehold.co/120x120/be123c/fff1f2?text=I%26A';"
+                class="w-16 h-16 rounded-2xl object-cover border-2 border-blush-500 shadow shrink-0"
+              >
+              <div class="min-w-0">
+                <span class="text-[11px] uppercase tracking-wider font-semibold text-gold-600 dark:text-gold-300" data-i18n="mainAppIdentity">
+                  Main App &amp; Emblem
+                </span>
+                <h2 class="text-lg sm:text-xl font-bold text-rose-950 dark:text-cream-50 truncate">
+                  ISMAIL &amp; ASA MONI
+                </h2>
+                <p class="text-xs text-rose-700 dark:text-rose-300" data-i18n="originalPictureNote">
+                  Original keepsake emblem preserved.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 rounded-2xl bg-blush-50/70 dark:bg-rose-900/35 p-3.5 border border-blush-200/80 dark:border-rose-800/70">
+              <div class="flex items-center gap-3 min-w-0">
+                <img
+                  id="settings-profile-pic"
+                  src=""
+                  alt="Active profile picture"
+                  onerror="this.onerror=null;this.src='https://placehold.co/120x120/be123c/fff1f2?text=I%26A';"
+                  class="w-16 h-16 rounded-2xl object-cover border-2 border-gold-400 shadow shrink-0"
+                >
+                <div class="min-w-0">
+                  <span class="text-[11px] uppercase tracking-wider font-semibold text-blush-700 dark:text-blush-300" data-i18n="yourProfileLabel">
+                    Your Profile
+                  </span>
+                  <p id="profile-summary-text" class="text-sm font-bold text-rose-950 dark:text-cream-50 truncate">ISMAIL &amp; ASA MONI</p>
+                  <div class="flex flex-wrap items-center gap-3 mt-1">
+                    <label class="inline-flex items-center gap-1 text-xs font-semibold text-blush-700 dark:text-blush-300 cursor-pointer hover:underline">
+                      <span>📷</span>
+                      <span data-i18n="changeProfilePic">Change Picture</span>
+                      <input type="file" accept="image/*" onchange="handleProfilePictureUpload(event)" class="hidden">
+                    </label>
+                    <button type="button" onclick="resetProfilePictureToDefault()" class="text-xs font-medium text-gold-600 dark:text-gold-300 hover:underline">
+                      Reset Emblem
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Details Form -->
+          <form id="profile-details-form" onsubmit="handleSaveProfileDetails(event)" class="rounded-2xl bg-cream-50/80 dark:bg-rose-900/30 border border-gold-300/40 p-4 space-y-3">
+            <h3 class="text-sm font-bold text-rose-950 dark:text-cream-50 flex items-center gap-1.5">
+              <span>✍</span>
+              <span data-i18n="profileDetailsHeading">Manage Profile Details</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="prof-name-input" class="block text-xs font-semibold text-rose-800 dark:text-rose-200 mb-1" data-i18n="yourName">Your Name</label>
+                <input id="prof-name-input" type="text" required class="w-full rounded-xl bg-white dark:bg-rose-950/75 border border-blush-200 dark:border-rose-700 px-3 py-2 text-xs sm:text-sm outline-none">
+              </div>
+              <div>
+                <label for="prof-partner-input" class="block text-xs font-semibold text-rose-800 dark:text-rose-200 mb-1" data-i18n="partnerNicknameLabel">Beloved / Nickname</label>
+                <input id="prof-partner-input" type="text" placeholder="Asa Moni" class="w-full rounded-xl bg-white dark:bg-rose-950/75 border border-blush-200 dark:border-rose-700 px-3 py-2 text-xs sm:text-sm outline-none">
+              </div>
+              <div>
+                <label for="prof-dob-input" class="block text-xs font-semibold text-rose-800 dark:text-rose-200 mb-1" data-i18n="dateOfBirth">Date of Birth</label>
+                <input id="prof-dob-input" type="date" required class="w-full rounded-xl bg-white dark:bg-rose-950/75 border border-blush-200 dark:border-rose-700 px-3 py-2 text-xs sm:text-sm outline-none">
+              </div>
+            </div>
+            <div>
+              <label for="prof-bio-input" class="block text-xs font-semibold text-rose-800 dark:text-rose-200 mb-1" data-i18n="profileBioLabel">Love Bio / Status Line</label>
+              <input id="prof-bio-input" type="text" placeholder="A golden sanctuary of love, laughter, and timeless memories for Ismail & Asa Moni." class="w-full rounded-xl bg-white dark:bg-rose-950/75 border border-blush-200 dark:border-rose-700 px-3 py-2 text-xs sm:text-sm outline-none">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button type="button" onclick="exportKeepsakeBackup()" class="rounded-xl bg-cream-100 dark:bg-rose-900 hover:bg-cream-200 text-rose-900 dark:text-cream-50 border border-gold-400/60 text-xs font-semibold px-3.5 py-2 transition">
+                ⬇ Export Keepsake Backup (JSON)
+              </button>
+              <button type="submit" class="rounded-xl bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-500 hover:to-blush-600 text-cream-50 text-xs sm:text-sm font-semibold px-4 py-2 shadow transition">
+                Save Profile
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Complete Settings Hub Inside Profile -->
+        <div id="profile-settings-section" class="keepsake-lid-pattern gold-foil-border rounded-3xl p-4 sm:p-6 shadow-xl space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-blush-200/80 dark:border-rose-800/80">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider font-bold text-gold-600 dark:text-gold-300" data-i18n="settingsBadge">
+                App &amp; Security Controls
+              </span>
+              <h2 class="text-lg sm:text-2xl font-bold text-rose-950 dark:text-cream-50 flex items-center gap-2">
+                <span>⚙</span>
+                <span data-i18n="settingsHubTitle">Settings</span>
+              </h2>
+            </div>
+
+            <!-- Lock Box Button inside Settings -->
+            <button
+              type="button"
+              onclick="lockBox()"
+              class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-rose-700 to-rose-900 hover:from-rose-600 hover:to-rose-800 text-cream-50 text-xs sm:text-sm font-bold px-4 py-2 border border-gold-300/60 shadow transition"
+            >
+              <span>🔒</span>
+              <span data-i18n="lockBoxBtn">Lock Keepsake Box</span>
+            </button>
+          </div>
+
+          <!-- 1. Day / Night Theme Toggle inside Settings -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-white/85 dark:bg-rose-950/60 p-4 border border-blush-200/80 dark:border-rose-800/80">
+            <div>
+              <h3 class="text-sm font-bold text-rose-950 dark:text-cream-50" data-i18n="themeModeLabel">Day / Night Theme</h3>
+              <p class="text-xs text-rose-700 dark:text-rose-300" data-i18n="themeDesc">Switch smoothly between bright day and cozy night mode.</p>
+            </div>
+            <button
+              type="button"
+              onclick="toggleDarkMode()"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-blush-600 hover:bg-blush-700 text-cream-50 text-xs sm:text-sm font-semibold px-4 py-2.5 shadow transition self-start sm:self-auto shrink-0"
+            >
+              <span id="settings-theme-icon">🌙</span>
+              <span id="settings-theme-text">Night Mode</span>
+            </button>
+          </div>
+
+          <!-- 2. Language Selector inside Settings -->
+          <div class="rounded-2xl bg-white/85 dark:bg-rose-950/60 p-4 border border-blush-200/80 dark:border-rose-800/80 space-y-2.5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 dark:text-rose-200" data-i18n="languageLabel">
+              Language / ভাষা / اللغة
+            </label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition">
+                English
+              </button>
+              <button type="button" onclick="setLanguage('bn')" data-lang-btn="bn" class="lang-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition">
+                বাংলা (Bangla)
+              </button>
+              <button type="button" onclick="setLanguage('ar')" data-lang-btn="ar" class="lang-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition">
+                العربية (Arabic)
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Permanent Login with Email & Password inside Settings -->
+          <div class="rounded-2xl bg-white/85 dark:bg-rose-950/60 p-4 border border-gold-400/50 space-y-3">
+            <div>
+              <h3 class="text-sm font-bold text-rose-950 dark:text-cream-50 flex items-center gap-1.5">
+                <span>🔐</span>
+                <span data-i18n="permanentCredentialsTitle">Permanent Login (Email &amp; Password)</span>
+              </h3>
+              <p id="credentials-status-text" class="text-xs text-rose-700 dark:text-rose-300 mt-0.5" data-i18n="credentialsSubtitle">
+                Save your Email and Password permanently on this device for automatic sign-in.
+              </p>
+            </div>
+
+            <form id="permanent-credentials-form" onsubmit="handleSavePermanentCredentials(event)" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="perm-email-input" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1" data-i18n="emailLabel">
+                    Email Address
+                  </label>
+                  <input
+                    id="perm-email-input"
+                    type="email"
+                    required
+                    placeholder="ismail.asamon@example.com"
+                    class="w-full rounded-xl bg-cream-50 dark:bg-rose-950/80 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3.5 py-2 text-xs sm:text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+                  >
+                </div>
+                <div>
+                  <label for="perm-password-input" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1" data-i18n="passwordLabel">
+                    Password
+                  </label>
+                  <div class="relative flex items-center">
+                    <input
+                      id="perm-password-input"
+                      type="password"
+                      required
+                      minlength="4"
+                      placeholder="Enter permanent password"
+                      class="w-full rounded-xl bg-cream-50 dark:bg-rose-950/80 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3.5 py-2 pr-10 text-xs sm:text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+                    >
+                    <button
+                      type="button"
+                      onclick="togglePasswordVisibility()"
+                      class="absolute right-2.5 text-xs font-semibold text-rose-600 dark:text-rose-300 hover:text-blush-600"
+                      aria-label="Toggle password visibility"
+                    >
+                      👁
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-end gap-2">
+                <button
+                  id="clear-credentials-btn"
+                  type="button"
+                  onclick="clearPermanentCredentials()"
+                  class="hidden rounded-xl bg-blush-100 dark:bg-rose-900 text-blush-700 dark:text-blush-200 font-semibold text-xs sm:text-sm px-3.5 py-2 border border-blush-200 dark:border-rose-700 transition"
+                  data-i18n="clearCredentialsBtn"
+                >
+                  Clear Saved Login
+                </button>
+                <button
+                  type="submit"
+                  class="rounded-xl bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-500 hover:to-blush-600 text-cream-50 font-semibold text-xs sm:text-sm px-4 py-2 shadow transition"
+                  data-i18n="savePermanentCredentialsBtn"
+                >
+                  Save Permanent Login
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 4. Full App Management Tools inside Settings -->
+          <div class="rounded-2xl bg-white/85 dark:bg-rose-950/60 p-4 border border-blush-200/80 dark:border-rose-800/80 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-rose-950 dark:text-cream-50 flex items-center gap-1.5">
+                  <span>🛠</span>
+                  <span data-i18n="appToolsHeading">App Management Tools</span>
+                </h3>
+                <p id="storage-usage-summary" class="text-xs text-rose-700 dark:text-rose-300 mt-0.5">
+                  0 photos • 0 videos • 0 notes stored locally
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="openInstallModal()"
+                class="rounded-xl bg-cream-100 dark:bg-rose-900 hover:bg-cream-200 text-rose-950 dark:text-cream-50 border border-gold-400/60 text-xs font-semibold px-3 py-1.5 transition"
+              >
+                📲 <span data-i18n="installApp">Install App</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <button
+                type="button"
+                onclick="exportKeepsakeBackup()"
+                class="rounded-xl bg-cream-100 dark:bg-rose-900/70 hover:bg-cream-200 text-rose-950 dark:text-cream-50 border border-gold-300/70 text-xs font-semibold py-2.5 px-3 transition"
+              >
+                ⬇ Export JSON Backup
+              </button>
+
+              <button
+                type="button"
+                onclick="triggerResetDefaultsAction()"
+                class="rounded-xl bg-blush-50 dark:bg-rose-900/60 hover:bg-blush-100 text-blush-700 dark:text-blush-200 border border-blush-200 dark:border-rose-700 text-xs font-semibold py-2.5 px-3 transition"
+              >
+                ↺ Reset Default Goals &amp; Date
+              </button>
+
+              <button
+                type="button"
+                onclick="triggerClearAllMediaAction()"
+                class="rounded-xl bg-rose-100 dark:bg-rose-900/80 hover:bg-rose-200 text-rose-900 dark:text-rose-100 border border-rose-300 dark:border-rose-700 text-xs font-semibold py-2.5 px-3 transition"
+              >
+                🗑 Clear Album Media
+              </button>
+            </div>
+
+            <!-- Inline non-blocking confirmation strip for destructive actions -->
+            <div id="settings-confirm-bar" class="hidden rounded-xl bg-blush-100 dark:bg-rose-900 border border-blush-300 dark:border-rose-700 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span id="settings-confirm-text" class="font-semibold text-rose-950 dark:text-cream-50">Confirm action?</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="cancelPendingAction()" class="px-3 py-1 rounded-lg bg-white dark:bg-rose-950 font-semibold">Cancel</button>
+                <button type="button" id="settings-confirm-yes-btn" onclick="executeConfirmedAction()" class="px-3 py-1 rounded-lg bg-blush-600 text-white font-bold">Confirm</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Album & Creator Details Card -->
+        <div class="keepsake-lid-pattern gold-foil-border rounded-3xl p-4 sm:p-6 shadow-md space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-rose-950 dark:text-cream-50" data-i18n="albumCreatorInfoTitle">
+              Album &amp; Creator Details
+            </h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gold-400/20 text-gold-600 dark:text-gold-300 border border-gold-400/40">
+              Nov 30, 2026
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/60 p-3.5 border border-blush-200/70 dark:border-rose-800/70">
+              <p class="text-xs text-rose-600 dark:text-rose-300 font-medium" data-i18n="albumNameLabel">Album Title</p>
+              <p class="font-semibold text-rose-950 dark:text-cream-50 mt-0.5">ISMAIL &amp; ASA MONI — Romantic Keepsake Album</p>
+            </div>
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/60 p-3.5 border border-blush-200/70 dark:border-rose-800/70">
+              <p class="text-xs text-rose-600 dark:text-rose-300 font-medium" data-i18n="createdByLabel">Created By</p>
+              <p class="font-semibold text-rose-950 dark:text-cream-50 mt-0.5">Md. Ismail Hossain (মোঃ ইসমাইল হোসেন)</p>
+            </div>
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/60 p-3.5 border border-blush-200/70 dark:border-rose-800/70">
+              <p class="text-xs text-rose-600 dark:text-rose-300 font-medium" data-i18n="createdDateLabel">Created Date</p>
+              <p class="font-semibold text-rose-950 dark:text-cream-50 mt-0.5">November 30, 2026 (30 November 2026)</p>
+            </div>
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/60 p-3.5 border border-blush-200/70 dark:border-rose-800/70">
+              <p class="text-xs text-rose-600 dark:text-rose-300 font-medium" data-i18n="editionNoteLabel">Keepsake Edition</p>
+              <p class="font-semibold text-rose-950 dark:text-cream-50 mt-0.5" data-i18n="editionNoteValue">Completed with love for Ismail &amp; Asa Moni</p>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-rose-800 dark:text-rose-200 leading-relaxed pt-1" data-i18n="creatorDedication">
+            This keepsake album and personal memory app for ISMAIL &amp; ASA MONI was thoughtfully completed on November 30, 2026 by Md. Ismail Hossain to preserve cherished photographs, videos, handwritten love notes, special dates, and custom profile memories in one place.
+          </p>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 8. CAMERA TAB LAUNCH CARD (OPENS FULL-SCREEN CAMERA OVERLAY)        -->
+      <!-- =================================================================== -->
+      <section id="tab-camera" class="tab-panel hidden animate-fade-slide-up space-y-4">
+        <div class="keepsake-lid-pattern gold-foil-border rounded-3xl p-6 sm:p-8 shadow-xl text-center space-y-4">
+          <div class="w-16 h-16 rounded-2xl bg-blush-600 text-cream-50 text-3xl flex items-center justify-center mx-auto shadow-lg border-2 border-gold-300">
+            📸
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-rose-950 dark:text-cream-50">
+            Full-Screen Camera — ISMAIL &amp; ASA MONI
+          </h2>
+          <p class="text-xs sm:text-sm text-rose-800 dark:text-rose-200 max-w-md mx-auto">
+            Launch the full-screen viewfinder with front/rear camera flip, flash/torch, grid overlay, timer (0s/3s/5s/10s), zoom, direct caption, and instant save to album.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onclick="openFullScreenCamera()"
+              class="rounded-2xl bg-gradient-to-r from-blush-600 via-blush-700 to-rose-800 hover:from-blush-500 hover:to-blush-700 text-cream-50 font-bold text-sm py-3 px-6 shadow-lg border border-gold-300/60 transition"
+            >
+              Open Full-Screen Camera
+            </button>
+            <button
+              type="button"
+              onclick="switchTab('captions')"
+              class="rounded-2xl bg-cream-100 dark:bg-rose-900 hover:bg-cream-200 text-rose-950 dark:text-cream-50 font-semibold text-sm py-3 px-5 border border-gold-400/60 transition"
+            >
+              💬 Pick Caption First
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar: 5 items (Home, Album, Notes, Captions, Camera) -->
+    <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-cream-50/95 dark:bg-[#1c0c13]/95 backdrop-blur-md border-t border-blush-200 dark:border-rose-800 px-1 py-1 shadow-lg" aria-label="Mobile navigation">
+      <div class="grid grid-cols-5 gap-0.5">
+        <button type="button" data-tab="home" onclick="switchTab('home')" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[11px] font-semibold transition">
+          <span class="text-sm leading-none mb-0.5">🏡</span>
+          <span class="truncate max-w-full" data-i18n="tabHome">Home</span>
+        </button>
+        <button type="button" data-tab="album" onclick="switchTab('album')" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[11px] font-semibold transition">
+          <span class="text-sm leading-none mb-0.5">📷</span>
+          <span class="truncate max-w-full" data-i18n="tabAlbum">Album</span>
+        </button>
+        <button type="button" data-tab="notes_keepsakes" onclick="switchTab('notes_keepsakes')" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[11px] font-semibold transition">
+          <span class="text-sm leading-none mb-0.5">💌</span>
+          <span class="truncate max-w-full" data-i18n="tabNotesKeepsakesShort">Notes</span>
+        </button>
+        <button type="button" data-tab="captions" onclick="switchTab('captions')" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[11px] font-semibold transition">
+          <span class="text-sm leading-none mb-0.5">💬</span>
+          <span class="truncate max-w-full" data-i18n="tabCaptions">Captions</span>
+        </button>
+        <button type="button" data-tab="camera" onclick="switchTab('camera')" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[11px] font-semibold transition">
+          <span class="text-sm leading-none mb-0.5">📸</span>
+          <span class="truncate max-w-full" data-i18n="tabCamera">Camera</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN LIVE CAMERA OVERLAY                                        -->
+  <!-- ===================================================================== -->
+  <div id="fullscreen-camera-overlay" class="hidden fixed inset-0 z-[92] bg-black text-white flex flex-col justify-between select-none">
+    <!-- Top Camera Controls Bar -->
+    <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 px-3.5 py-3 bg-gradient-to-b from-black/85 to-transparent">
+      <button
+        type="button"
+        onclick="closeFullScreenCamera()"
+        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-sm font-bold shrink-0"
+        aria-label="Close camera"
+      >
+        ✕
+      </button>
+
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button
+          type="button"
+          id="camera-grid-btn"
+          onclick="toggleCameraGrid()"
+          class="rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-1.5 transition"
+        >
+          # Grid
+        </button>
+        <button
+          type="button"
+          id="camera-timer-btn"
+          onclick="cycleCameraTimer()"
+          class="rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-1.5 transition"
+        >
+          ⏱ 0s
+        </button>
+        <button
+          type="button"
+          id="camera-flash-btn"
+          onclick="toggleCameraFlash()"
+          class="rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-1.5 transition"
+        >
+          ⚡ Flash: Off
+        </button>
+        <button
+          type="button"
+          onclick="switchCameraFacing()"
+          class="rounded-full bg-blush-600 hover:bg-blush-700 text-white text-xs font-semibold px-3.5 py-1.5 shadow transition"
+        >
+          🔄 Flip
+        </button>
+      </div>
+    </div>
+
+    <!-- Full-Screen Viewfinder Stage -->
+    <div class="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden bg-black">
+      <video id="camera-live-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+      <canvas id="camera-capture-canvas" class="hidden"></canvas>
+
+      <!-- Rule-of-thirds grid overlay -->
+      <div id="camera-grid-overlay" class="hidden pointer-events-none absolute inset-0 camera-rule-grid"></div>
+
+      <!-- Timer countdown badge -->
+      <div id="camera-countdown-badge" class="hidden pointer-events-none absolute inset-0 bg-black/45 flex items-center justify-center">
+        <span id="camera-countdown-number" class="text-7xl font-extrabold text-gold-300 drop-shadow-lg">3</span>
+      </div>
+
+      <!-- Fallback UI when camera stream is unavailable or permission is denied -->
+      <div id="camera-fallback-panel" class="hidden absolute inset-0 bg-rose-950/95 text-cream-50 p-6 flex flex-col items-center justify-center text-center space-y-3 z-10">
+        <div class="text-3xl">📸</div>
+        <h3 id="camera-fallback-title" class="text-lg font-bold">Camera Access Unavailable</h3>
+        <p id="camera-fallback-desc" class="text-xs sm:text-sm text-rose-200 max-w-md">
+          Retry camera permission or choose a photo directly from your phone gallery.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+          <button
+            type="button"
+            onclick="startLiveCamera()"
+            class="rounded-xl bg-blush-600 hover:bg-blush-700 text-cream-50 text-xs font-semibold px-4 py-2 shadow transition"
+          >
+            Retry Camera
+          </button>
+          <label class="rounded-xl bg-gold-500 hover:bg-gold-600 text-white text-xs font-semibold px-4 py-2 shadow cursor-pointer transition">
+            <span>🖼 Pick from Gallery</span>
+            <input type="file" accept="image/*" capture="environment" onchange="handleFallbackCameraFile(event)" class="hidden">
+          </label>
+        </div>
+      </div>
+
+      <!-- Captured Snap Review Overlay inside Full-Screen Camera -->
+      <div id="camera-snap-review" class="hidden absolute inset-0 bg-black/92 z-20 flex flex-col items-center justify-between p-4">
+        <div class="w-full max-w-xl flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gold-300">
+          <span>Captured Photo Preview</span>
+          <button type="button" onclick="discardCapturedSnap()" class="text-rose-200 hover:text-white underline">Retake</button>
+        </div>
+        <img id="camera-snap-preview-img" src="" alt="Captured camera photo preview" class="max-h-[65vh] max-w-full object-contain rounded-2xl border border-white/15">
+        <div class="w-full max-w-xl flex items-center justify-center gap-3">
+          <button type="button" onclick="discardCapturedSnap()" class="rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm py-2.5 px-5">
+            Retake
+          </button>
+          <button type="button" onclick="saveCapturedSnapToAlbum()" class="rounded-2xl bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-500 hover:to-blush-600 text-white font-bold text-xs sm:text-sm py-2.5 px-6 shadow-lg">
+            ♥ Save to Album
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Camera Controls: Optional Zoom, Direct Caption & Shutter -->
+    <div class="relative z-20 px-4 py-3.5 bg-gradient-to-t from-black/90 via-black/75 to-transparent space-y-2.5">
+      <div id="camera-zoom-row" class="hidden max-w-md mx-auto flex items-center gap-3 text-xs text-rose-100">
+        <span class="font-semibold shrink-0">Zoom <span id="camera-zoom-val">1.0x</span></span>
+        <input id="camera-zoom-slider" type="range" min="1" max="3" step="0.1" value="1" oninput="applyCameraZoom(this.value)" class="w-full accent-rose-500">
+      </div>
+
+      <div class="max-w-2xl mx-auto flex items-center gap-2.5">
+        <input
+          id="camera-caption-input"
+          type="text"
+          placeholder="Direct caption for this photo..."
+          class="flex-1 rounded-2xl bg-white/15 focus:bg-white/20 text-white placeholder:text-rose-200/75 border border-white/20 px-3.5 py-2.5 text-xs sm:text-sm outline-none"
+        >
+        <button
+          type="button"
+          onclick="triggerCameraShutter()"
+          class="w-14 h-14 rounded-full bg-white hover:bg-rose-50 active:scale-95 border-4 border-blush-500 shadow-xl flex items-center justify-center shrink-0 transition"
+          aria-label="Capture photo"
+        >
+          <span class="w-10 h-10 rounded-full bg-blush-600 inline-block"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS: FULL GALLERY, FULL-SCREEN MEDIA + 3-DOT MENU, EDITORS, PWA     -->
+  <!-- ===================================================================== -->
+
+  <!-- Full Gallery View Modal (opens when tapping the 4-slot box or "Full Gallery") -->
+  <div id="full-gallery-modal" class="hidden fixed inset-0 z-[80] bg-cream-50/98 dark:bg-[#180a10]/98 backdrop-blur-md flex flex-col" onclick="closeFullGalleryModal(event)">
+    <div class="sticky top-0 z-10 bg-cream-50/95 dark:bg-[#1c0c13]/95 border-b border-blush-200 dark:border-rose-800 px-4 py-3 flex items-center justify-between gap-2 shrink-0" onclick="event.stopPropagation()">
+      <div>
+        <span class="text-[11px] uppercase tracking-wider font-bold text-gold-600 dark:text-gold-300">ISMAIL &amp; ASA MONI</span>
+        <h3 id="full-gallery-heading" class="text-base sm:text-lg font-bold text-rose-950 dark:text-cream-50">All Stored Media</h3>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="rounded-xl bg-blush-600 hover:bg-blush-700 text-cream-50 text-xs font-semibold px-3 py-2 cursor-pointer shadow transition">
+          <span>+ Photo</span>
+          <input type="file" accept="image/*" multiple onchange="handleQuickGalleryAddFromModal(event, 'photo')" class="hidden">
+        </label>
+        <label class="rounded-xl bg-gold-500 hover:bg-gold-600 text-white text-xs font-semibold px-3 py-2 cursor-pointer shadow transition">
+          <span>+ Video</span>
+          <input type="file" accept="video/*" onchange="handleQuickGalleryAddFromModal(event, 'video')" class="hidden">
+        </label>
+        <button type="button" onclick="closeFullGalleryModal()" class="w-9 h-9 rounded-xl bg-blush-100 dark:bg-rose-900 text-rose-950 dark:text-cream-50 font-bold text-sm" aria-label="Close full gallery">✕</button>
+      </div>
+    </div>
+
+    <div id="full-gallery-grid" class="flex-1 overflow-y-auto p-4 max-w-5xl w-full mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 content-start" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- Full-Screen Media Viewer (Photo & Video) with Tappable Stage & Top Three-Dot (⋮) Menu -->
+  <div id="fullscreen-media-viewer" class="hidden fixed inset-0 z-[88] bg-black flex flex-col justify-between select-none" onclick="toggleFullscreenViewerChrome()">
+    <!-- Top Bar with Close and Three-Dot (⋮) Menu -->
+    <div id="fs-top-bar" class="relative z-20 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/85 to-transparent text-white transition-opacity duration-200" onclick="event.stopPropagation()">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button
+          type="button"
+          onclick="closeFullscreenMediaViewer()"
+          class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-sm font-bold shrink-0"
+          aria-label="Close full-screen viewer"
+        >
+          ✕
+        </button>
+        <div class="min-w-0">
+          <p id="fs-media-counter" class="text-xs font-bold text-gold-300">1 / 1</p>
+          <p id="fs-media-caption-top" class="text-xs sm:text-sm text-white/95 truncate">Memory</p>
+        </div>
+      </div>
+
+      <div class="relative shrink-0">
+        <button
+          type="button"
+          id="fs-three-dot-btn"
+          onclick="toggleFullscreenThreeDotMenu(event)"
+          class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg font-bold transition"
+          aria-label="Media options menu"
+          aria-expanded="false"
+        >
+          ⋮
+        </button>
+
+        <!-- Dropdown Menu opened by tapping three-dot (⋮) -->
+        <div
+          id="fs-three-dot-menu"
+          class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-rose-950/98 text-cream-50 border border-gold-400/50 shadow-2xl py-1.5 z-30 text-xs sm:text-sm backdrop-blur-md"
+          onclick="event.stopPropagation()"
+        >
+          <button type="button" onclick="fsMenuEditMedia()" class="w-full px-4 py-2.5 text-left hover:bg-rose-900/80 flex items-center gap-2.5 font-medium">
+            <span>✏</span>
+            <span id="fs-menu-edit-label">Edit Media</span>
+          </button>
+          <button type="button" onclick="fsMenuToggleFavorite()" class="w-full px-4 py-2.5 text-left hover:bg-rose-900/80 flex items-center gap-2.5 font-medium">
+            <span id="fs-menu-fav-icon">♥</span>
+            <span id="fs-menu-fav-label">Favorite / Pin</span>
+          </button>
+          <button id="fs-menu-avatar-btn" type="button" onclick="fsMenuSetProfileAppPic()" class="w-full px-4 py-2.5 text-left hover:bg-rose-900/80 flex items-center gap-2.5 font-medium">
+            <span>🖼</span>
+            <span>Set as Profile &amp; App Icon</span>
+          </button>
+          <button type="button" onclick="fsMenuDownloadMedia()" class="w-full px-4 py-2.5 text-left hover:bg-rose-900/80 flex items-center gap-2.5 font-medium">
+            <span>⬇</span>
+            <span>Download</span>
+          </button>
+          <button type="button" onclick="fsMenuShowMediaInfo()" class="w-full px-4 py-2.5 text-left hover:bg-rose-900/80 flex items-center gap-2.5 font-medium">
+            <span>ℹ</span>
+            <span>Details</span>
+          </button>
+          <div class="my-1 border-t border-rose-800/80"></div>
+          <button type="button" onclick="fsMenuDeleteMedia()" class="w-full px-4 py-2.5 text-left hover:bg-rose-800/80 text-blush-300 flex items-center gap-2.5 font-semibold">
+            <span>🗑</span>
+            <span>Delete</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Media Stage (Photo or Video) -->
+    <div class="relative flex-1 flex items-center justify-center px-3 py-2 overflow-hidden">
+      <button
+        type="button"
+        onclick="stepFullscreenMedia(-1, event)"
+        class="hidden sm:flex w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center text-lg font-bold z-10 mr-2 shrink-0"
+        aria-label="Previous item"
+      >
+        ‹
+      </button>
+
+      <img
+        id="fs-media-img"
+        src=""
+        alt="Full screen memory"
+        onerror="this.onerror=null;this.src='https://placehold.co/800x600/be123c/fff1f2?text=ISMAIL+%26+ASA+MONI';"
+        class="hidden max-h-full max-w-full object-contain rounded-xl shadow-2xl cursor-pointer"
+      >
+
+      <video
+        id="fs-media-video"
+        controls
+        playsinline
+        class="hidden max-h-full max-w-full rounded-xl shadow-2xl bg-black"
+        onclick="event.stopPropagation()"
+      ></video>
+
+      <button
+        type="button"
+        onclick="stepFullscreenMedia(1, event)"
+        class="hidden sm:flex w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center text-lg font-bold z-10 ml-2 shrink-0"
+        aria-label="Next item"
+      >
+        ›
+      </button>
+    </div>
+
+    <!-- Bottom Caption & Prev/Next Bar -->
+    <div id="fs-bottom-bar" class="relative z-20 px-4 py-3 bg-gradient-to-t from-black/85 to-transparent text-white transition-opacity duration-200" onclick="event.stopPropagation()">
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p id="fs-media-caption-bottom" class="text-xs sm:text-sm font-medium text-white truncate"></p>
+          <p id="fs-media-date" class="text-[11px] text-rose-200/80"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="stepFullscreenMedia(-1, event)" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold">Prev</button>
+          <button type="button" onclick="stepFullscreenMedia(1, event)" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Media Details Modal -->
+  <div id="media-info-modal" class="hidden fixed inset-0 z-[91] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeMediaInfoModal(event)">
+    <div class="bg-cream-50 dark:bg-rose-950 rounded-3xl max-w-md w-full p-5 shadow-2xl border border-gold-400/60 space-y-3 text-rose-950 dark:text-cream-50" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">Media Details</h3>
+        <button type="button" onclick="closeMediaInfoModal()" class="p-1.5 rounded-xl text-sm font-bold">✕</button>
+      </div>
+      <div id="media-info-body" class="space-y-2 text-xs sm:text-sm bg-white/85 dark:bg-rose-900/40 rounded-2xl p-3.5 border border-blush-200/70 dark:border-rose-800/70"></div>
+      <button type="button" onclick="closeMediaInfoModal()" class="w-full rounded-xl bg-blush-600 hover:bg-blush-700 text-cream-50 text-xs font-semibold py-2.5">Done</button>
+    </div>
+  </div>
+
+  <!-- Photo Editor Modal -->
+  <div id="photo-editor-modal" class="hidden fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto" onclick="closePhotoEditor(event)">
+    <div class="bg-cream-50 dark:bg-rose-950 rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl border border-gold-400/60 space-y-3.5 text-rose-950 dark:text-cream-50 my-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-blush-200 dark:border-rose-800">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-300">Photo Studio</span>
+          <h3 class="text-lg sm:text-xl font-bold">Edit Photo, Crop &amp; Caption</h3>
+        </div>
+        <button type="button" onclick="closePhotoEditor()" class="w-9 h-9 rounded-xl bg-blush-100 dark:bg-rose-900 text-rose-900 dark:text-cream-50 font-bold text-sm" aria-label="Close photo editor">✕</button>
+      </div>
+
+      <div class="rounded-2xl bg-rose-950/95 flex items-center justify-center p-3 min-h-[200px] max-h-[300px] overflow-hidden border border-gold-400/30">
+        <canvas id="photo-editor-canvas" class="max-w-full max-h-[280px] obje
